@@ -8,6 +8,8 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use App\Controller\GetBooksByCategoryAction;
+use App\Controller\GetBooksHardExampleAction;
 use App\Repository\BookRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -16,6 +18,16 @@ use Symfony\Component\Serializer\Annotation\Groups;
 #[ORM\Entity(repositoryClass: BookRepository::class)]
 #[ApiResource(
   operations: [
+    new GetCollection(
+      uriTemplate: 'books/by-category',
+      controller: GetBooksByCategoryAction::class,
+      name: 'getBooks'
+    ),
+    new GetCollection(
+      uriTemplate: 'books/hard-example',
+      controller: GetBooksHardExampleAction::class,
+      name: 'booksHardExample'
+    ),
     new GetCollection(),
     new Post(),
     new Patch(),
