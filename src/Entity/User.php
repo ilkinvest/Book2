@@ -15,6 +15,7 @@ use App\Component\User\FullNameDto;
 use App\Controller\AboutMeAction;
 use App\Controller\UserCreateAction;
 use App\Controller\UserFullNameAction;
+use App\Controller\UserGetMaxAgeAction;
 use App\Repository\UserRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -28,6 +29,11 @@ use Symfony\Component\Validator\Constraints as Assert;
     operations: [
         new GetCollection(
             security: "is_granted('ROLE_ADMIN')",
+        ),
+        new GetCollection(
+          uriTemplate: 'users/max-age',
+          controller: UserGetMaxAgeAction::class,
+          name: 'maxAege'
         ),
         new GetCollection(
           uriTemplate: 'users/about_me',
